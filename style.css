@@ -1,0 +1,223 @@
+/* Paleta de Colores: Negro (#1E1E1E), Azul (#007BFF), Verde (#28a745) */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1E1E1E; /* Negro */
+    color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #007BFF; /* Azul */
+    color: white;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+#info-jugador {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.9em;
+}
+
+main {
+    width: 90%;
+    max-width: 800px;
+    background-color: #333333; /* Gris oscuro */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Estilos de Botones y Formularios */
+button, input[type="submit"] {
+    background-color: #007BFF; /* Azul */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+#formulario-inicio input {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: #1E1E1E;
+    color: #f8f9fa;
+}
+
+/* Contenedor de Opciones (Tarjetas) - Pregunta Múltiple */
+#opciones-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.opcion-tarjeta {
+    background-color: #1E1E1E; 
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.opcion-tarjeta:hover {
+    border-color: #007BFF; /* Azul al pasar el mouse */
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.opcion-correcta {
+    background-color: #28a745 !important; /* Verde - Correcto */
+    color: white;
+    border-color: #28a745 !important;
+}
+
+.opcion-incorrecta {
+    background-color: #dc3545 !important; /* Rojo - Incorrecto */
+    color: white;
+    border-color: #dc3545 !important;
+}
+
+#feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 50px;
+}
+
+/* --- Estilos de Puzzle (Rompecabezas) --- */
+.puzzle-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    background-color: #1E1E1E;
+    border-radius: 8px;
+}
+#puzzle-contenedor {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.componente-arduino, .componente-externo {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px;
+    border: 2px solid #007BFF; 
+    border-radius: 8px;
+}
+.drag-item {
+    background-color: #333333;
+    color: white;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #555;
+    border-radius: 5px;
+    cursor: grab;
+    text-align: center;
+}
+.drop-zone {
+    min-height: 40px;
+    background-color: #111;
+    border: 2px dashed #007BFF; 
+    margin: 10px 0;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f8f9fa80; 
+}
+.drop-zone.drag-over {
+    background-color: #007bff40; 
+    border-color: #28a745; 
+}
+.drop-zone .drag-item {
+    margin: 0;
+    border: 1px solid #28a745;
+    cursor: default;
+}
+
+/* --- Estilos del Nivel de Memoria --- */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+.memory-card {
+    background-color: #007BFF; /* Azul */
+    color: white;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0em; /* Texto oculto inicialmente */
+    font-weight: bold;
+    transition: transform 0.5s, background-color 0.3s;
+    transform-style: preserve-3d;
+    user-select: none;
+}
+.memory-card.flipped {
+    background-color: #28a745; /* Verde al girar */
+    font-size: 0.8em;
+    transform: rotateY(180deg);
+}
+.memory-card.matched {
+    background-color: #444; /* Gris oscuro para parejas correctas */
+    pointer-events: none;
+    opacity: 0.6;
+}
+.memory-card.disabled {
+    pointer-events: none;
+}
+
+
+/* Estilos de Tabla */
+#tabla-puntajes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+#tabla-puntajes th, #tabla-puntajes td {
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: left;
+}
+#tabla-puntajes th {
+    background-color: #007BFF; /* Azul */
+    color: white;
+}
+
+footer {
+    margin-top: auto; 
+    padding: 15px;
+    color: #aaa;
+    font-size: 0.8em;
+}

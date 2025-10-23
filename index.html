@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST - Ciencia y Tecnología (Impresión 3D, Micro y IA)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ST | Desafío Tecnológico</h1>
+        <div id="info-jugador">
+            <p>Jugador: <span id="nombre-jugador">-</span></p>
+            <p>Curso: <span id="curso-jugador">-</span></p>
+            <p>Nivel: <span id="nivel-actual">1</span> / 10</p>
+        </div>
+    </header>
+
+    <main id="pantalla-principal">
+        <section id="inicio-juego">
+            <h2>¡Bienvenido al Desafío ST!</h2>
+            <form id="formulario-inicio">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" required>
+                <label for="curso">Curso/Grado:</label>
+                <input type="text" id="curso" required>
+                <button type="submit">Comenzar Juego</button>
+            </form>
+        </section>
+
+        <section id="contenedor-juego" style="display: none;">
+            <div id="pregunta-container">
+                <p id="pregunta-texto"></p>
+                <div id="opciones-container">
+                    </div>
+            </div>
+            <div id="feedback"></div>
+        </section>
+
+        <section id="resumen-puntuacion" style="display: none;">
+            <h2>Resultados Finales</h2>
+            <p>Puntaje Total: <span id="puntaje-total">0</span></p>
+            <h3>Historial de Jugadores (Top Puntajes)</h3>
+            <table id="tabla-puntajes">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Curso</th>
+                        <th>Puntaje</th>
+                        <th>Recomendación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Videojuego Educativo ST</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
